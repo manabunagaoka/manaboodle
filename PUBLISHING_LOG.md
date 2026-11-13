@@ -35,7 +35,13 @@ Engineering debugging notes stay in the `SESSION_NOTES_*.md` files instead.
 - **About:** the passage after "Manaboodle was born" now reads "Manaboodle is
   my lab and studio. It is where I show what I am tinkering with where media,
   education and technology meet, and where I invite others to join in."
-- **Commit:** the commit that adds this entry.
+- **Limitations (added later the same day):** a section "What the twins will
+  miss" after Building On. It names gaze, touch, real sleep and tone of voice,
+  says these weigh most on the human-raised twin, and that the comparison
+  stays fair but cannot say how a real child would do. It closes the voice
+  point with "Other work on how people connect through voice is underway here
+  at Manaboodle. Stay tuned." When Apps returns, link that line to Prosody.
+- **Commit:** the commit that adds this entry, and the one after it.
 
 ## October 31, 2026 — Apps section replaces Tools; Forks and Prosody articles
 

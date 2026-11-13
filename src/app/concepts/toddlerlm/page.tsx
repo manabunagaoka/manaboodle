@@ -123,6 +123,15 @@ export default function ToddlerLMPage() {
         </section>
 
         <section className={styles.section}>
+          <span className={styles.eyebrow}>Limitations</span>
+          <h2>What the twins will miss</h2>
+          <p>A real baby learns language in someone&apos;s arms. They follow a parent&apos;s gaze to the thing being named, they are held when they cry, and they sleep, which is when the day&apos;s learning settles. The twins will have none of this. The human-raised twin hears its volunteers through a phone, and its sleep is a night of training on a computer.</p>
+          <p>The twins also never hear a voice. Adults talk to babies in a sing-song voice, and that melody helps babies pick out words. The twins receive what was said as text, so the melody never reaches them. Other work on how people connect through voice is underway here at Manaboodle. Stay tuned.</p>
+          <p>These limits weigh most on the twin raised by people, because gaze, touch and voice are what human caregivers give and AI caregivers cannot. Research on infants suggests babies learn more from speech in live interaction than from the same speech on a screen. The human-raised twin may learn less from its caregivers than a child would.</p>
+          <p>Both twins share these limits, so the comparison between them stays fair. What it cannot tell us is how a real child would do. ToddlerLM is a step before studies with children, and it does not replace them.</p>
+        </section>
+
+        <section className={styles.section}>
           <span className={styles.eyebrow}>Steps</span>
           <h2>Where we are</h2>
           <ol className={styles.steps}>
