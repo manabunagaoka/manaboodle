@@ -30,7 +30,7 @@ export default function AboutPage() {
           </p>
 
           <p>
-            My name, Manabu, means "to learn" in Japanese. I wanted to tinker with that concept, blend it with the idea of doodling and exploring—hence <strong>Manaboodle</strong> was born. This is my space to chronicle concepts, projects, case studies, and even random thoughts as they come to me. A place where creation and reflection can coexist.
+            My name, Manabu, means "to learn" in Japanese. I wanted to tinker with that concept, blend it with the idea of doodling and exploring—hence <strong>Manaboodle</strong> was born. Manaboodle is my lab and studio. It is where I show what I am tinkering with where media, education and technology meet, and where I invite others to join in.
           </p>
 
           <p>

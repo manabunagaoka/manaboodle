@@ -46,6 +46,10 @@ export default function AINurturingPage() {
       </header>
 
       <article className={styles.articleContent}>
+        <p className={styles.importantNote}>
+          <strong>Update, November 2026:</strong> My thinking has evolved since I wrote this, after working with experts in the field. I now believe no child should be used to develop or test AI made for children. <Link href="/concepts/toddlerlm" className={styles.inlineLink}>ToddlerLM</Link> is where my thinking went next.
+        </p>
+
         <div className={styles.articleIntro}>
           <p>
             In an era where artificial intelligence increasingly shapes our daily interactions, we face a fundamental question: How can we ensure that AI systems not only process information efficiently but also nurture human development with the same care and wisdom that the best human caregivers provide?

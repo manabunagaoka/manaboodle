@@ -8,6 +8,35 @@ Engineering debugging notes stay in the `SESSION_NOTES_*.md` files instead.
 
 ---
 
+## November 12, 2026 — ToddlerLM concept article; Apps hidden; About reworded
+
+- **Why:** Manabu is taking ToddlerLM to Harvard, to Professor Amin and to
+  Hisako Nomoto in Ying Xu's lab. The article is the page to send them. Apps
+  is not ready, so it comes off the site until Forks and Prosody are.
+- **ToddlerLM:** new concept article "ToddlerLM: No Child Should Be the Test
+  Subject" at /concepts/toddlerlm. It has its own look, matching the one-page
+  pitch made for the meeting (Bricolage Grotesque and Atkinson Hyperlegible,
+  cream and Mana pink), with the site's usual tags and Back to Home button at
+  the bottom. The body turns cream on this page only, so no white band shows
+  above the footer. Images: public/images/toddlerlm-twins.webp and
+  toddlerlm-noodles.jpg. It is the featured article on the home page, listed
+  first in Concepts, and in site search. This replaces the October 31 plan to
+  put the write-up in Projects. Concepts kept its name rather than becoming
+  Research, since the other concept pieces are essays.
+- **Older essay:** "AI Nurturing and Surrogate Caregivers" (July 2025) opens
+  with an update note: Manabu's thinking has evolved after working with
+  experts in the field, he now believes no child should be used to develop or
+  test AI made for children, and ToddlerLM is where that went next (linked).
+- **Apps hidden:** the Apps link is gone from the header and footer, Forks
+  and Prosody are off the home page and out of search, and /apps, /apps/*,
+  /tools and /tools/* redirect to the home page. The code under src/app/apps
+  is kept; removing the two /apps redirects in next.config.js and restoring
+  the links brings the section back.
+- **About:** the passage after "Manaboodle was born" now reads "Manaboodle is
+  my lab and studio. It is where I show what I am tinkering with where media,
+  education and technology meet, and where I invite others to join in."
+- **Commit:** the commit that adds this entry.
+
 ## October 31, 2026 — Apps section replaces Tools; Forks and Prosody articles
 
 - **Why:** Manaboodle is becoming the home for the apps I release, and later

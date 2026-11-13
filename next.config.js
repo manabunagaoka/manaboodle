@@ -2,11 +2,13 @@
 const nextConfig = {
   async redirects() {
     return [
-      // The Tools section was replaced by Apps (/apps), which features apps
-      // hosted at their own addresses. Old Tools links land there.
-      // The old code under src/app/tools is kept for reference.
-      { source: '/tools', destination: '/apps', permanent: false },
-      { source: '/tools/:path*', destination: '/apps', permanent: false },
+      // The Tools section was replaced by Apps (/apps). Apps is hidden until
+      // Forks and Prosody are ready; its code under src/app/apps is kept, and
+      // removing the two /apps lines brings it back. Old Tools links go home.
+      { source: '/tools', destination: '/', permanent: false },
+      { source: '/tools/:path*', destination: '/', permanent: false },
+      { source: '/apps', destination: '/', permanent: false },
+      { source: '/apps/:path*', destination: '/', permanent: false },
       // Academic Portal is retired. Login, signup, password reset and admin
       // stay reachable because SSO for external apps and emails use them.
       { source: '/academic-portal', destination: '/', permanent: false },

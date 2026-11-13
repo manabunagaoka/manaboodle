@@ -14,13 +14,25 @@ export interface Article {
 // Static article data with manual dates for now
 export const articles: Article[] = [
   {
+    id: 'toddlerlm',
+    title: 'ToddlerLM: No Child Should Be the Test Subject',
+    excerpt: 'Products for young children are tested on young children. ToddlerLM raises AI twins from age one into toddlers, so ideas can be tried on them first.',
+    category: 'concept',
+    publishedAt: '2026-11-12',
+    readTime: 3,
+    featured: true,
+    slug: 'toddlerlm',
+    author: 'Manabu Nagaoka',
+    content: `Apps, toys and AI tutors made for young children are usually tested on young children. ToddlerLM puts an AI child in that seat. One small language model learns a shared first year of speech, then is copied into twins at its first birthday. One twin is raised by adult volunteers by voice and camera. The other is raised by synthetic caregivers modelled by AI. Both twins learn from the same curriculum of original content developed for the study, age-appropriate and designed for learning. Each grows toward Mana as a toddler, who loves noodles. Children learn by teaching, and one day could teach the twins once they are shown to be safe. Builds on NYU research that trained a model on one child's headcam video. ToddlerLM Mana Twins Mana Babies AI baby toddler language model early childhood child safety learning by teaching constructionism Papert NYU language acquisition research Manabu Nagaoka`
+  },
+  {
     id: 'forks',
     title: 'Forks',
     excerpt: 'Six choices, and the people who made them with you. Forks takes a group through six decisions, then shows who walked the same path.',
     category: 'app',
     publishedAt: '2026-10-31',
     readTime: 3,
-    featured: true,
+    featured: false,
     slug: 'forks',
     author: 'Manabu Nagaoka',
     content: `You make decisions all day, about your career, about the people you care about, or about what to eat for lunch. Then one day, usually when you aren't expecting it, you meet someone or walk into something that changes your life. Forks takes a group of people through a few of those moments together, in a room or on a video call. A session has six forks. Each fork is a question with three choices. Every choice costs something, so none of them is the right answer, and none of them sorts you into a type of person. The choice you make draws a line to the next fork. At the end of the session you see who in the group made the same choices you did. Forks calls that a rhyme. A rhyme lasts as long as two people keep choosing alike, and it ends at the fork where their paths split. Forks is built for people who run group sessions, such as networking events, classes and workshops. Forks app human connection decisions choices rhyme networking workshops classes facilitator organizer group session video call Manaboodle Manabu Nagaoka`

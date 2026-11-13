@@ -29,6 +29,9 @@ export default function HomePage() {
     if (article.category === 'app') {
       return `/apps/${article.id}`;
     }
+    if (article.id === 'toddlerlm') {
+      return '/concepts/toddlerlm';
+    }
     if (article.id === 'flower') {
       return '/concepts/flower';
     }
@@ -145,6 +148,20 @@ export default function HomePage() {
         <Image
           src="/images/south-africa-to-new-york.jpg"
           alt="From South Africa to New York - a year of building Manaboodle"
+          width={featured ? 1200 : 400}
+          height={featured ? 400 : 200}
+          className={featured ? styles.featuredImage : styles.cardImage}
+          style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+          priority
+        />
+      );
+    }
+
+    if (article.id === 'toddlerlm') {
+      return (
+        <Image
+          src="/images/toddlerlm-twins.webp"
+          alt="The Mana Twins, two pink felt babies swaddled in woven baskets"
           width={featured ? 1200 : 400}
           height={featured ? 400 : 200}
           className={featured ? styles.featuredImage : styles.cardImage}
@@ -307,7 +324,7 @@ export default function HomePage() {
   };
 
   // Filter articles to only include the ones you want
-  const allowedArticleIds = ['forks', 'prosody', 'slurping-manaboodle', 'my-first-english-word', 'stories-training-grounds-ai', 'south-africa-to-new-york', 'flower', 'academic-portal', 'synthetic-intelligence-truth', 'childcare-startup-journey', 'ai-nurturing-surrogate-caregivers', 'mangrove-education', 'nanny', 'vibe-coding', 'karaokegogo', 'tools'];
+  const allowedArticleIds = ['toddlerlm', 'slurping-manaboodle', 'my-first-english-word', 'stories-training-grounds-ai', 'south-africa-to-new-york', 'flower', 'academic-portal', 'synthetic-intelligence-truth', 'childcare-startup-journey', 'ai-nurturing-surrogate-caregivers', 'mangrove-education', 'nanny', 'vibe-coding', 'karaokegogo', 'tools'];
   const filteredArticles = articles.filter(article => allowedArticleIds.includes(article.id));
   
   // Find featured article from the full list first, then check if it's in allowed list

@@ -11,6 +11,7 @@ export default function ConceptsPage() {
     // Special URL mappings for concepts
     const urlMap: { [key: string]: string } = {
       'flower': '/concepts/flower',
+      'toddlerlm': '/concepts/toddlerlm',
       'ai-nurturing-surrogate-caregivers': '/concepts/ai-nurturing',
       'synthetic-intelligence-truth': '/concepts/synthetic-intelligence-truth'
       // Add new concept URL mappings here as needed
@@ -23,6 +24,7 @@ export default function ConceptsPage() {
     // Check if image exists, otherwise show placeholder
     const imageMap: { [key: string]: string } = {
       'flower': '/images/flower.jpg',
+      'toddlerlm': '/images/toddlerlm-twins.webp',
       'ai-nurturing-surrogate-caregivers': '/images/mandela.jpg',
       'synthetic-intelligence-truth': '/images/hi.jpg'
       // Add new concept images here as needed

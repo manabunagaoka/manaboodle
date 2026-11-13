@@ -40,7 +40,8 @@ export const SearchProvider: React.FC<SearchProviderProps> = ({ children }) => {
   const [isSearching, setIsSearching] = useState(false);
 
   // Use actual articles from content.ts
-  const articles = contentArticles;
+  // App articles are left out while the Apps section is hidden.
+  const articles = contentArticles.filter(article => article.category !== 'app');
 
   const performSearch = (query: string) => {
     if (!query.trim()) {
