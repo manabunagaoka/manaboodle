@@ -182,7 +182,7 @@ back. What the app gets back is a Manaboodle token that works only for
 that app (see rule 6). None of the apps connected today has real users, so the old
 `?sso_token=` flow can be removed in the same release.
 
-**Built 2026-12-10 on branch `auth-core-step-2-tokens`, not deployed.** Why it
+**Built and live 2026-12-10.** Forks and Prosody both use codes (`handoff` = `'code'`); the old handoff and `/api/sso/verify` remain for now. Why it
 came now: Manaboodle's sign-in database is in Singapore and Manaboodle runs in
 Washington, so `/api/sso/verify` made four trips across the Pacific in a row
 and took 1.6 to 2.5 seconds. Forks and Prosody called it on every page. With
