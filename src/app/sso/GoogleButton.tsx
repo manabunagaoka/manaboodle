@@ -117,8 +117,13 @@ export default function GoogleButton({
       if (!result.ok) throw new Error(body.error || 'Sign-in failed');
 
       const redirectUrl = new URL(returnUrl);
-      redirectUrl.searchParams.set('sso_token', session.access_token);
-      redirectUrl.searchParams.set('sso_refresh', session.refresh_token || '');
+      if (body.code) {
+        // The app's server swaps this for its own Manaboodle tokens
+        redirectUrl.searchParams.set('sso_code', body.code);
+      } else {
+        redirectUrl.searchParams.set('sso_token', session.access_token);
+        redirectUrl.searchParams.set('sso_refresh', session.refresh_token || '');
+      }
       window.location.href = redirectUrl.toString();
     };
 

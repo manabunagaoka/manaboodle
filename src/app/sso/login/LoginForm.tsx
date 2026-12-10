@@ -40,8 +40,13 @@ export default function LoginForm({ appSlug, appName, returnUrl, registerHref, o
     if (!response.ok) throw new Error(data.error || 'Sign-in failed');
 
     const redirectUrl = new URL(returnUrl);
-    redirectUrl.searchParams.set('sso_token', session.access_token);
-    redirectUrl.searchParams.set('sso_refresh', session.refresh_token || '');
+    if (data.code) {
+      // The app's server swaps this for its own Manaboodle tokens
+      redirectUrl.searchParams.set('sso_code', data.code);
+    } else {
+      redirectUrl.searchParams.set('sso_token', session.access_token);
+      redirectUrl.searchParams.set('sso_refresh', session.refresh_token || '');
+    }
     window.location.href = redirectUrl.toString();
   }
 

@@ -5,6 +5,7 @@ import { NextRequest, NextResponse } from 'next/server'
 import { createServiceClient } from '@/lib/supabase-server'
 import { resolveSsoRequest } from '@/lib/sso-apps'
 import { ensureAppAccess } from '@/lib/sso-access'
+import { handoffCode } from '@/lib/sso-tokens'
 
 export async function POST(request: NextRequest) {
   try {
@@ -35,7 +36,9 @@ export async function POST(request: NextRequest) {
       .update({ lastLoginAt: new Date().toISOString() })
       .eq('authUserId', user.id)
 
-    return NextResponse.json({ ok: true, role })
+    // An app on Step 2 gets a one-time code to take back instead of tokens
+    const code = await handoffCode(app, user.id)
+    return NextResponse.json({ ok: true, role, ...(code ? { code } : {}) })
   } catch (error) {
     console.error('SSO check error:', error)
     return NextResponse.json({ error: 'Something went wrong. Please try again.' }, { status: 500 })

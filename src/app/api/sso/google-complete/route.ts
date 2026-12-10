@@ -7,6 +7,7 @@ import { randomUUID } from 'crypto'
 import { createServiceClient } from '@/lib/supabase-server'
 import { resolveSsoRequest } from '@/lib/sso-apps'
 import { consentText, ensureAppAccess, getActiveOrganiser } from '@/lib/sso-access'
+import { handoffCode } from '@/lib/sso-tokens'
 
 export async function POST(request: NextRequest) {
   try {
@@ -87,7 +88,9 @@ export async function POST(request: NextRequest) {
       .update({ lastLoginAt: new Date().toISOString() })
       .eq('authUserId', user.id)
 
-    return NextResponse.json({ ok: true, role })
+    // An app on Step 2 gets a one-time code to take back instead of tokens
+    const code = await handoffCode(app, user.id)
+    return NextResponse.json({ ok: true, role, ...(code ? { code } : {}) })
   } catch (error) {
     console.error('Google sign-in error:', error)
     return NextResponse.json({ error: 'Something went wrong. Please try again.' }, { status: 500 })

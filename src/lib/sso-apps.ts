@@ -10,21 +10,26 @@ export interface SsoApp {
   returnOrigins: string[]
   signupOpen: boolean
   approvedDomains: string[]
+  // 'tokens' (the old handoff) or 'code' (Step 2); see src/lib/sso-tokens.ts
+  handoff?: string
 }
 
 export async function getActiveApp(slug: string | null | undefined): Promise<SsoApp | null> {
   if (!slug) return null
 
   const supabase = createServiceClient()
+  // Every column, so this keeps working whether or not the Step 2 column
+  // "handoff" has been added yet; the secret's hash is dropped here
   const { data, error } = await supabase
     .from('App')
-    .select('id, slug, name, returnOrigins, signupOpen, approvedDomains')
+    .select('*')
     .eq('slug', slug)
     .eq('active', true)
     .single()
 
   if (error || !data) return null
-  return data as SsoApp
+  const { id, name, returnOrigins, signupOpen, approvedDomains, handoff } = data
+  return { id, slug: data.slug, name, returnOrigins, signupOpen, approvedDomains, handoff } as SsoApp
 }
 
 // Compares the whole origin (scheme, host and port), so a look-alike such as

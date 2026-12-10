@@ -182,6 +182,43 @@ back. What the app gets back is a Manaboodle token that works only for
 that app (see rule 6). None of the apps connected today has real users, so the old
 `?sso_token=` flow can be removed in the same release.
 
+**Built 2026-12-10 on branch `auth-core-step-2-tokens`, not deployed.** Why it
+came now: Manaboodle's sign-in database is in Singapore and Manaboodle runs in
+Washington, so `/api/sso/verify` made four trips across the Pacific in a row
+and took 1.6 to 2.5 seconds. Forks and Prosody called it on every page. With
+Manaboodle's own signed tokens, apps check the signature themselves and call
+Manaboodle about once every 15 minutes per person, wherever each one runs.
+
+- `src/lib/sso-tokens.ts`: ES256 access tokens (15 minutes; `iss`
+  https://www.manaboodle.com, `aud` the app's slug, `sub` the ManaboodleUser
+  id the apps already store, plus email, name and role), one-time codes (one
+  minute, single use) and refresh tokens (30 days, hashed in `AppSession`).
+  Refresh tokens are not rotated, because they are useless without the app's
+  secret and rotation would sign people out when two of an app's servers
+  refresh at once.
+- Routes: `GET /api/sso/jwks` (public key), and `POST /api/sso/exchange`,
+  `/refresh` and `/revoke`, each with `Authorization: Bearer <app secret>`.
+- `App.handoff` chooses per app: `'tokens'` (the old way, the default) or
+  `'code'`. `/api/sso/check` and `/api/sso/google-complete` return a code for
+  an app set to `'code'`, and the login page and Google button send it back as
+  `?sso_code=`. `/api/sso/verify` stays until every app has moved.
+- `prisma/migrations/2026-12-10_app_tokens.sql` adds the column and the
+  `SsoCode` and `AppSession` tables.
+- `scripts/make-token-key.mjs` makes the signing key into `.env.local`
+  (`MANABOODLE_TOKEN_KEY`); `scripts/make-app-secret.mjs` writes an app's
+  secret into that app's env file and prints the SQL for its hash. Neither
+  prints a secret.
+
+Prosody (branch `sso-tokens`) and Forks (branch `sso-tokens`) handle both
+handoffs, so each can be switched with one `UPDATE "App" SET "handoff" = 'code'`
+after its new code is deployed, and switched back the same way.
+
+Order to go live: run the SQL; make the key and add it to Vercel; make each
+app's secret and add it to Render or Vercel; deploy Manaboodle (both apps still
+on the old handoff); deploy Prosody, switch it to `'code'`, sign in and check;
+then the same for Forks. Once both have moved, remove `/api/sso/verify`, the
+`'tokens'` handoff and the old academic-portal handoff.
+
 ### Step 3: Access per app
 
 Add an `AppAccess` table: user, app, role (`guest`, `member` or
